@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="/styles/output.css" />
+    <title>Registro</title>
+  </head>
+  <body class="bg-gradient-to-br from-gray-900 via-gray-800 to-black min-h-screen flex flex-col justify-between">
+
+  
+  
+  <nav id="navbar" class="top-0 right-0 left-0 bg-slate-900 h-16">
+  </nav>
+
+  <div id="notification" class="fixed top-20 left-0 right-0">
+
+  </div>
+
+  <div class="h-full flex justify-center items-center px-4 py-8">
+
+    
+    <div class="hidden lg:flex w-2/4 justify-center items-center">
+      <img class="w-3/4" src="img/registro.png" alt="Registro" />
+    </div>
+
+    <form id="form" class="flex flex-col gap-4 bg-gray-800 bg-opacity-90 p-8 rounded-3xl shadow-2xl w-full lg:w-2/4 border-t-4 border-red-600 text-white">
+
+      <h1 class="text-3xl font-extrabold text-center mb-4">Crea tu cuenta</h1>
+
+      
+      <div class="flex flex-col gap-2">
+        <label for="name-input" class="font-bold">
+          Nombre <span class="text-red-500">*</span>
+        </label>
+        <input 
+          type="text"
+          id="name-input"
+          name="name-input"
+          autocomplete="off"
+          placeholder="Nombre de usuario"
+          class="rounded-lg p-3 bg-zinc-100 text-black border border-gray-600 focus:ring-2 focus:outline-gray-700 transition"
+        >
+        <p class="text-xs text-gray-400">
+          Seria tu nombre y apellido. Tanto el nombre como el apellido deben comenzar con mayúsculas.
+        </p>
+      </div>
+
+      
+      <div class="flex flex-col gap-2">
+        <label for="email-input" class="font-bold">
+          Correo <span class="text-red-500">*</span>
+        </label>
+        <input 
+          type="email"
+          id="email-input"
+          name="email-input"
+          autocomplete="off"
+          placeholder="ejemplo@gmail.com"
+          class="rounded-lg p-3  bg-zinc-100 text-black border border-gray-600 focus:ring-2 focus:outline-gray-700 transition"
+        >
+        <p class="text-xs text-gray-400">El correo es requerido</p>
+      </div>
+
+      
+      <div class="flex flex-col gap-2">
+        <label for="password-input" class="font-bold">
+          Contraseña <span class="text-red-500">*</span>
+        </label>
+        <input
+          type="password"
+          id="password-input"
+          name="password-input"
+          autocomplete="off"
+          placeholder="Contraseña"
+          class="rounded-lg p-3  bg-zinc-100 text-black border border-gray-600 focus:ring-2 focus:outline-gray-700 transition"
+        >
+        <p class="text-xs text-gray-400">
+          Debe tener al menos una letra y un número. <br>
+          Debe tener al menos un número. <br>
+          Debe tener al menos 8 caracteres. 
+        </p>
+      </div>
+
+      
+      <div class="flex flex-col gap-2">
+        <label for="match-input" class="font-bold">
+          Confirmar Contraseña <span class="text-red-500">*</span>
+        </label>
+        <input
+          type="password"
+          id="match-input"
+          name="match-input"
+          autocomplete="off"
+          placeholder="Confirmar contraseña"
+          class="rounded-lg p-3  bg-zinc-100 text-black border border-gray-600 focus:ring-2 focus:outline-gray-700 transition"
+        >
+        <p class="text-xs text-gray-400">Debe coincidir con la contraseña</p>
+      </div>
+
+      
+      <button 
+        id="form-btn"
+        disabled
+        class="w-full bg-red-600 hover:bg-red-700 transition text-white font-bold py-3 rounded-lg shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        Registrarse
+      </button>
+
+    </form>
+  </div>
+
+  <footer class="text-center text-gray-400 text-sm py-4 border-t border-gray-700"></footer>
+  <script type="module" src="script.js"></script>
+    <script src="../components/nav.js"></script>
+    <script type="module" src="../components/notification.js"></script>
+  </body>
+</html>
